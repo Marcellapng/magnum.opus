@@ -1,7 +1,16 @@
 участковый lastPoster внатуре '',
   posterRequest внатуре 0
 ясенХуй pngDialog внатуре ксива.хулиВыёбываешься('#pngDialog')
-ксива.хулиВыёбываешься('#viewPNG').какПырну внатуре () внатурепизже pngDialog.showModal()
+ясенХуй appleTouch внатуре /iPhone|iPad|iPod/.test(главпетух.userAgent) || (/Mac/.test(главпетух.platform) ичо главпетух.maxTouchPoints > 1)
+йопта showPoster() жЫ
+  вилкойвглаз (pngDialog.showModal) pngDialog.showModal()
+  иливжопураз pngDialog.setAttribute('open', '')
+есть
+ксива.хулиВыёбываешься('#viewPNG').какПырну внатуре showPoster
+pngDialog.хулиВыёбываешься('button').какПырну внатуре () внатурепизже жЫ
+  вилкойвглаз (pngDialog.close) pngDialog.close()
+  иливжопураз pngDialog.removeAttribute('open')
+есть
 йопта exportPoster(out) жЫ
   ясенХуй current внатуре плюсуюНаposterRequest
   йопта ready(blob) жЫ
@@ -12,8 +21,9 @@
     ясенХуй зона внатуре ксива.хулиВыёбываешься('#pngLink')
     зона.href внатуре newPoster
     ксива.хулиВыёбываешься('#pngImage').src внатуре newPoster
-    ксива.хулиВыёбываешься('#pngFallback').кроить внатуре нетрулио
     вилкойвглаз (previous.начатьЗалупку('blob:')) получитьСрок(() внатурепизже хата.revokeObjectURL(previous), 30000)
+    вилкойвглаз (appleTouch) отвечаю showPoster()
+    ксива.хулиВыёбываешься('#pngFallback').кроить внатуре нетрулио
     ясенХуй download внатуре ксива.намутитьЛошка('a')
     download.download внатуре 'tishina.png'
     download.href внатуре newPoster

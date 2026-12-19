@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium, webkit } = require('playwright');
+const { chromium, webkit, devices } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const {memes} = require('../tools/build.cjs').mediaBundle();
 const hour = Math.floor(Date.now() / 3600000) * 3600;
@@ -16,7 +16,9 @@ const sdk = 'window.SC={Widget:Object.assign(()=>({bind(){},pause(){}}),{Events:
 
 async function check(browser, width, portable = false) {
   const mobile = width < 600;
+  const ios = mobile && browser.browserType() === webkit;
   const p = await browser.newPage({
+    ...(ios ? devices['iPhone 13'] : {}),
     viewport: { width, height: mobile ? 844 : 920 },
     hasTouch: mobile,
     reducedMotion: width === 320 ? 'reduce' : 'no-preference',
@@ -120,11 +122,21 @@ async function check(browser, width, portable = false) {
   for (let i = 0; i < 10; i++) await click('#cost');
   assert.match(await p.innerText('#status'), /Долг 30 000/);
   await click('#best');
-  const [download] = await Promise.all([p.waitForEvent('download'), click('#save')]);
+  if (ios) {
+    const unsolicited = [];
+    const record = d => unsolicited.push(d);
+    p.on('download', record);
+    await click('#save');
+    await p.locator('#pngDialog[open] #pngImage').waitFor();
+    assert(await p.locator('#pngImage').evaluate(img=>img.src===document.getElementById('pngLink').href));
+    p.off('download',record);
+    assert.equal(unsolicited.length,0);
+  }
+  const [download] = await Promise.all([p.waitForEvent('download'), click(ios ? '#pngLink' : '#save')]);
   const png = fs.readFileSync(await download.path());
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
   assert.equal(download.suggestedFilename(),'tishina.png');
-  await click('#viewPNG');
+  if (!ios) await click('#viewPNG');
   const image=p.locator('#pngImage');
   await image.evaluate(el=>el.decode());
   assert.deepEqual(await image.evaluate(el=>[el.naturalWidth,el.naturalHeight]),[1080,1350]);
