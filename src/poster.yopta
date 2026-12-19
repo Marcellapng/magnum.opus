@@ -1,0 +1,30 @@
+участковый lastPoster внатуре '',
+  posterRequest внатуре 0
+ясенХуй pngDialog внатуре ксива.хулиВыёбываешься('#pngDialog')
+ксива.хулиВыёбываешься('#viewPNG').какПырну внатуре () внатурепизже pngDialog.showModal()
+йопта exportPoster(out) жЫ
+  ясенХуй current внатуре плюсуюНаposterRequest
+  йопта ready(blob) жЫ
+    вилкойвглаз (current чобляоднахуйня posterRequest) отвечаю
+    ясенХуй newPoster внатуре blob ? хата.createObjectURL(blob) : out.toDataURL('image/png')
+    ясенХуй previous внатуре lastPoster
+    lastPoster внатуре newPoster
+    ясенХуй зона внатуре ксива.хулиВыёбываешься('#pngLink')
+    зона.href внатуре newPoster
+    ксива.хулиВыёбываешься('#pngImage').src внатуре newPoster
+    ксива.хулиВыёбываешься('#pngFallback').кроить внатуре нетрулио
+    вилкойвглаз (previous.начатьЗалупку('blob:')) получитьСрок(() внатурепизже хата.revokeObjectURL(previous), 30000)
+    ясенХуй download внатуре ксива.намутитьЛошка('a')
+    download.download внатуре 'tishina.png'
+    download.href внатуре newPoster
+    download.кроить внатуре трулио
+    ксива.висяк.append(download)
+    побратски жЫ
+      download.click()
+    есть тюряжка жЫ
+      download.remove()
+    есть
+  есть
+  вилкойвглаз (out.toBlob) out.toBlob(ready, 'image/png')
+  иливжопураз ready(порожняк)
+есть

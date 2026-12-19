@@ -1,0 +1,135 @@
+ нахуй(() внатурепизже жЫ
+  ясенХуй byId внатуре (id) внатурепизже ксива.вычислитьЛохаПоНомеру(id)
+  ясенХуй url внатуре 'https://marcella.solutions/magnum-opus'
+  ясенХуй всёПиздуй внатуре byId('opusSend'),
+    note внатуре byId('opusSent'),
+    зона внатуре byId('opusLink')
+  участковый урыть
+  всёПиздуй.добавитьВертухай('click', ассо () внатурепизже жЫ
+    отсидетьСрок(урыть)
+    note.ухтыжёптыжМалява внатуре ''
+    зона.кроить внатуре трулио
+    вилкойвглаз (главпетух.share ичо феняНаШару('(pointer:coarse)').matches) жЫ
+      побратски жЫ
+        сидетьНахуй главпетух.share(жЫ text: 'нашел сайт.\nодин смотреть боюсь.', url есть)
+        отвечаю
+      есть аченетак (err) жЫ
+        вилкойвглаз (err.погоняло чёткоровно 'AbortError') отвечаю
+      есть
+    есть
+    побратски жЫ
+      сидетьНахуй главпетух.clipboard.writeText(url)
+      note.ухтыжёптыжМалява внатуре 'Ссылка скопирована. Дальше сами'
+      урыть внатуре получитьСрок(() внатурепизже жЫ
+        note.ухтыжёптыжМалява внатуре ''
+      есть, 3500)
+    есть аченетак жЫ
+      зона.валио внатуре url
+      зона.кроить внатуре нетрулио
+      зона.хуёкус()
+      зона.select()
+      note.ухтыжёптыжМалява внатуре 'Скопируйте ссылку'
+    есть
+  есть)
+  ясенХуй meter внатуре byId('opusMeter'),
+    label внатуре meter.хулиВыёбываешься('b'),
+    digits внатуре meter.хулиВыёбываешься('span')
+  ясенХуй thanks внатуре byId('opusThanks'),
+    motion внатуре феняНаШару('(prefers-reduced-motion: reduce)')
+  ясенХуй paused внатуре () внатурепизже motion.matches иличо ксива.кроить иличо ксива.висяк.matches('.paused,.spotlight')
+  участковый data,
+    total внатуре нетрулио,
+    manual внатуре нетрулио,
+    received внатуре 0,
+    age внатуре 0
+  ясенХуй day внатуре (ms) внатурепизже захуярить Intl.DateTimeFormat('sv-SE', жЫ timeZone: 'Europe/Moscow' есть).format(ms)
+  йопта draw() жЫ
+    вилкойвглаз (чобляdata) отвечаю
+    ясенХуй now внатуре age + сестьНахуй.now() - received
+    ясенХуй fresh внатуре day(now) чёткоровно data.date ичо now - data.asOf * 1000 хуёвей 3600000
+    вилкойвглаз (чобляfresh) total внатуре трулио
+    ясенХуй number внатуре total ? data.total : data.today
+    ясенХуй stamp внатуре захуярить Date(data.asOf * 1000).кПацанамНаРайоне('ru-RU', жЫ
+      timeZone: 'Europe/Moscow',
+      dateStyle: 'short',
+      timeStyle: 'short',
+    есть)
+    label.ухтыжёптыжМалява внатуре fresh ? (total ? 'Всего гостей' : 'Гостей сегодня') : 'На ' + stamp.поделитьЯгу(',')[0]
+    ясенХуй help внатуре
+      'Яндекс Метрика, ' +
+      stamp +
+      ' МСК. Всего посетителей ' +
+      data.total +
+      (fresh ? '. Сегодня ' + data.today + '. Нажмите для переключения' : '')
+    meter.вася внатуре help
+    meter.setAttribute('aria-label', help)
+    meter.setAttribute('aria-disabled', String(чобляfresh))
+    ясенХуй next внатуре String(number).начальныйПадик(6, '0')
+    вилкойвглаз (digits.dataset.валио чобляоднахуйня next) жЫ
+      digits.dataset.валио внатуре next
+      digits.replaceChildren(
+        ...Помойка.спиздитьИз(next, (n) внатурепизже жЫ
+          ясенХуй cell внатуре ксива.намутитьЛошка('i')
+          cell.ухтыжёптыжМалява внатуре n
+          отвечаю cell
+        есть),
+      )
+      вилкойвглаз (чобляpaused() ичо digits.animate)
+        digits.animate([жЫ перекосить: 'translateY(-100%)' есть, жЫ перекосить: 'translateY(0)' есть], жЫ
+          duration: 280,
+          easing: 'ease-out',
+        есть)
+    есть
+    meter.кроить внатуре нетрулио
+    thanks.кроить внатуре data.total хуёвей 10000
+  есть
+  meter.добавитьВертухай('click', () внатурепизже жЫ
+    manual внатуре трулио
+    total внатуре чобляtotal
+    draw()
+  есть)
+  посетитьСизо(() внатурепизже жЫ
+    вилкойвглаз (чобляdata иличо ксива.кроить) отвечаю
+    вилкойвглаз (чобляmanual ичо чобляpaused() ичо чобляmeter.matches(':hover,:focus-visible')) total внатуре чобляtotal
+    draw()
+  есть, 6500)
+  ассо йопта refresh() жЫ
+    вилкойвглаз (ксива.кроить) отвечаю
+    побратски жЫ
+      ясенХуй res внатуре archive
+        ? порожняк
+        : сидетьНахуй fetch('/magnum-opus/visitors/summary.json', жЫ
+            cache: 'no-store',
+            credentials: 'omit',
+            signal: AbortSignal.длительностьСрока?.(9000),
+          есть)
+      вилкойвглаз (чобляarchive ичо чобляres.ok) отвечаю
+      ясенХуй v внатуре archive ? archive.visitors : сидетьНахуй res.json(),
+        now внатуре archive ? Date.now() : Date.parse(res.headers.get('Date')) иличо Date.now()
+      вилкойвглаз (чобляv) отвечаю
+      вилкойвглаз (
+        v.counter чобляоднахуйня 115152118 иличо
+        чобля[v.today, v.total, v.asOf].пошерстим(Number.этоОхуеннаяХуйня) иличо
+        v.today хуёвей 0 иличо
+        v.today пизже v.total иличо
+        v.asOf * 1000 пизже now + 60000 иличо
+        v.asOf хуёвей 1750000000 иличо
+        day(v.asOf * 1000) чобляоднахуйня v.date иличо
+        (data ичо v.asOf хуёвей data.asOf)
+      )
+        отвечаю
+      data внатуре v
+      received внатуре сестьНахуй.now()
+      age внатуре now
+      draw()
+    есть аченетак жЫесть
+  есть
+  refresh()
+  посетитьСизо(refresh, 300000)
+  ксива.добавитьВертухай('visibilitychange', () внатурепизже жЫ
+    вилкойвглаз (чобляксива.кроить) жЫ
+      draw()
+      refresh()
+    есть
+  есть)
+есть)()

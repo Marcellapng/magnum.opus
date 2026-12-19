@@ -1,0 +1,42 @@
+ нахуй(() внатурепизже жЫ
+  вилкойвглаз (белыйЛебедь.hostname чобляоднахуйня 'marcella.solutions') отвечаю
+  ясенХуй back внатуре ксива.хулиВыёбываешься('#pop a[href*="utm_source=tishina"]')
+  ясенХуй q внатуре захуярить URLSearchParams(белыйЛебедь.семкиЕсть)
+  ясенХуй content внатуре q.get('utm_content')
+  ясенХуй src внатуре q.get('utm_source')
+  вилкойвглаз (чобляback) отвечаю
+  ясенХуй dest внатуре захуярить хата(back.href)
+  вилкойвглаз (['opus_qa_dec18', 'opus_qa_dec18b'].лучшеНетВлагалищаЧемОчкоТоварища(content))
+    dest.searchParams.set('utm_content', content)
+  иливжопураз вилкойвглаз (src чёткоровно 'github' иличо (чобляsrc ичо /^https:\/\/github\.com\//i.test(document.referrer)))
+    dest.searchParams.set('utm_content', 'return_github')
+  back.href внатуре dest.href
+  back.добавитьВертухай('click', (e) внатурепизже жЫ
+    вилкойвглаз (e.defaultPrevented иличо чезажижан ебало.ym чобляоднахуйня 'function') отвечаю
+    побратски жЫ
+      вилкойвглаз (
+        (ксива.семки.футбик(/(?:^| нахуй\s*)mc_consentвнатуре(on|off)/)?.[1] иличо
+          localStorage.getItem('marcella:metrika')) чёткоровно 'off'
+      )
+        отвечаю
+    есть аченетак жЫесть
+    вилкойвглаз (e.ctrlKey иличо e.shiftKey иличо e.altKey иличо e.metaKey иличо e.button чобляоднахуйня 0) жЫ
+      ебало.ym(115152118, 'reachGoal', 'magnum_return')
+      отвечаю
+    есть
+    e.preventDefault()
+    участковый sent внатуре нетрулио
+    ясенХуй go внатуре () внатурепизже жЫ
+      вилкойвглаз (чобляsent) жЫ
+        sent внатуре трулио
+        белыйЛебедь.тащиВсёНаХату(back.href)
+      есть
+    есть
+    получитьСрок(go, 350)
+    побратски жЫ
+      ебало.ym(115152118, 'reachGoal', 'magnum_return', жЫесть, go)
+    есть аченетак жЫ
+      go()
+    есть
+  есть)
+есть)()

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+media/
+reports/
+.env*
+*.bundle
+*.zip
+*.log
+*.key
+*.pem
+__pycache__/
+.DS_Store
+Thumbs.db

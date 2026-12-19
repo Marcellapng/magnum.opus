@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!tools/
+!tools/*.cjs
+!src/
+!src/*.yopta
+!src/index.html
+!src/style.css
+!tests/
+!tests/*.json
+!tests/*.cjs
+!tests/linux/
+!tests/linux/start.test.cjs

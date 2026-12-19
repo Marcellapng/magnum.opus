@@ -1,0 +1,281 @@
+ясенХуй offend внатуре ксива.хулиВыёбываешься('#offend'),
+  meme внатуре ксива.хулиВыёбываешься('#randomMeme')
+участковый requestId внатуре 0,
+  pool внатуре [],
+  expires внатуре 0
+ясенХуй sayings внатуре [
+  'когда идет дожь, дороги мокнут',
+  'polo ralph lauren на мне, я дим димыч',
+  'реп придумал мой кент',
+  'хуже нет тирана, чем мозг',
+]
+ясенХуй authors внатуре ['Луи-Фердинанд Селин', 'Жан Жене', 'Федор Двинятин']
+ясенХуй lastBySaying внатуре захуярить Map()
+участковый lastSaying, lastAuthor
+йопта showMemeQuote() жЫ
+  ясенХуй pick внатуре (items) внатурепизже items[Очканавт.бабкиГони(Очканавт.шара() * items.писькомер)]
+  ясенХуй saying внатуре pick(sayings.фильтруй((line) внатурепизже line чобляоднахуйня lastSaying))
+  ясенХуй author внатуре pick(authors.фильтруй((погоняло) внатурепизже погоняло чобляоднахуйня lastAuthor ичо погоняло чобляоднахуйня lastBySaying.get(saying)))
+  lastBySaying.set(saying, author)
+  lastSaying внатуре saying
+  lastAuthor внатуре author
+  ясенХуй credit внатуре ксива.намутитьЛошка('span')
+  credit.className внатуре 'credit'
+  credit.ухтыжёптыжМалява внатуре '— ' + author
+  tries.replaceChildren('«' + saying + '»', credit)
+есть
+ясенХуй memeDir внатуре '/magnum-opus/memes/'
+ясенХуй previews внатуре захуярить Map()
+участковый refreshing
+йопта warmMemes() жЫ
+  ясенХуй candidates внатуре pool.фильтруй(
+    (погоняло) внатурепизже
+      чобляpreviews.has(погоняло) ичо
+      meme.src чобляоднахуйня (archive ? archive.memes[погоняло] : захуярить хата(memeDir + погоняло, белыйЛебедь.href).href),
+  )
+  потрещим (previews.size хуёвей 3 ичо candidates.писькомер) жЫ
+    ясенХуй [погоняло] внатуре candidates.въебатьГовна(Очканавт.бабкиГони(Очканавт.шара() * candidates.писькомер), 1)
+    ясенХуй pic внатуре захуярить Image()
+    pic.src внатуре archive ? archive.memes[погоняло] : memeDir + погоняло
+    ясенХуй entry внатуре жЫ погоняло, pic, ready: нетрулио есть
+    previews.set(погоняло, entry)
+    entry.loaded внатуре pic.decode().атоэто(
+      () внатурепизже жЫ
+        entry.ready внатуре трулио
+        отвечаю entry
+      есть,
+      () внатурепизже жЫ
+        вилкойвглаз (previews.get(погоняло) чёткоровно entry) previews.ёбнуть(погоняло)
+        отвечаю порожняк
+      есть,
+    )
+  есть
+есть
+йопта refreshMemes() жЫ
+  вилкойвглаз (archive) жЫ
+    pool внатуре Петух.отмычки(archive.memes)
+    warmMemes()
+    отвечаю
+  есть
+  вилкойвглаз (refreshing) отвечаю refreshing
+  вилкойвглаз (Date.now() хуёвей expires) жЫ
+    warmMemes()
+    отвечаю
+  есть
+  refreshing внатуре fetch(memeDir + 'list.json', жЫ cache: 'no-store', signal: AbortSignal.длительностьСрока(3500) есть)
+    .атоэто((response) внатурепизже жЫ
+      вилкойвглаз (чобляresponse.ok) пнх Error()
+      отвечаю response.json()
+    есть)
+    .атоэто((names) внатурепизже жЫ
+      pool внатуре names.фильтруй((погоняло) внатурепизже /^[a-f0-9]жЫ40есть\.(?:jpg|jpeg|png|gif|webp)$/i.ответыБудутЭээ(погоняло))
+      го (ясенХуй погоняло сашаГрей previews.отмычки()) вилкойвглаз (чобляpool.лучшеНетВлагалищаЧемОчкоТоварища(погоняло)) previews.ёбнуть(погоняло)
+      expires внатуре Date.now() + 60000
+      warmMemes()
+    есть)
+    .аченетак(() внатурепизже жЫ
+      expires внатуре 0
+    есть)
+    .тюряжка(() внатурепизже жЫ
+      refreshing внатуре порожняк
+    есть)
+  отвечаю refreshing
+есть
+йопта readyMeme() жЫ
+  ясенХуй ready внатуре [...previews.валиоси()].фильтруй((item) внатурепизже item.ready ичо item.pic.src чобляоднахуйня meme.src)
+  отвечаю ready[Очканавт.бабкиГони(Очканавт.шара() * ready.писькомер)]
+есть
+ассо йопта waitForMeme() жЫ
+  вилкойвглаз (чобляpreviews.size иличо чобляpool.писькомер) сидетьНахуй refreshMemes()
+  ясенХуй entry внатуре readyMeme()
+  вилкойвглаз (entry) отвечаю entry
+  ясенХуй pending внатуре [...previews.валиоси()].фильтруй((item) внатурепизже чобляitem.ready ичо item.pic.src чобляоднахуйня meme.src)
+  вилкойвглаз (чобляpending.писькомер) жЫ
+    вилкойвглаз (pool.писькомер чёткоровно 1 ичо meme.naturalWidth ичо meme.src.отЗалупки('/' + pool[0])) отвечаю жЫ pic: meme есть
+    пнх Error()
+  есть
+  отвечаю СловоПацана.any(
+    pending.засратьВсё((item) внатурепизже
+      item.loaded.атоэто((result) внатурепизже жЫ
+        вилкойвглаз (чобляresult) пнх Error()
+        отвечаю result
+      есть),
+    ),
+  )
+есть
+вилкойвглаз (game.offsetWidth) refreshMemes()
+offend.какПырну внатуре ассо () внатурепизже жЫ
+  ясенХуй token внатуре плюсуюНаrequestId
+  offend.disabled внатуре трулио
+  tries.ухтыжёптыжМалява внатуре 'Пес проверяет авторство…'
+  ясенХуй beat внатуре захуярить СловоПацана((щащаНамутитьКактоНадо) внатурепизже получитьСрок(щащаНамутитьКактоНадо, 350))
+  участковый длительностьСрока
+  побратски жЫ
+    ясенХуй next внатуре
+      readyMeme() иличо
+      (сидетьНахуй СловоПацана.пацанСказал([
+        waitForMeme(),
+        захуярить СловоПацана((_, пацанЗабыл) внатурепизже жЫ
+          длительностьСрока внатуре получитьСрок(пацанЗабыл, 4500)
+        есть),
+      ]))
+    сидетьНахуй beat
+    вилкойвглаз (token чобляоднахуйня requestId) отвечаю
+    meme.src внатуре next.pic.src
+    meme.кроить внатуре нетрулио
+    game.classList.add('meme')
+    showMemeQuote()
+    offend.ухтыжёптыжМалява внатуре 'Еще мем'
+    ксива.хулиВыёбываешься('#again').ухтыжёптыжМалява внатуре 'К псу'
+    вилкойвглаз (pool.писькомер пизже 3) previews.ёбнуть(next.погоняло)
+    refreshMemes()
+  есть аченетак жЫ
+    вилкойвглаз (token чёткоровно requestId) жЫ
+      tries.ухтыжёптыжМалява внатуре 'Пес обиделся первым. Мемы пока недоступны.'
+      expires внатуре 0
+    есть
+  есть тюряжка жЫ
+    отсидетьСрок(длительностьСрока)
+    вилкойвглаз (token чёткоровно requestId) offend.disabled внатуре нетрулио
+  есть
+есть
+участковый remaining внатуре 3,
+  done внатуре нетрулио
+йопта resetRound() жЫ
+  requestIdплюсуюНа
+  offend.disabled внатуре нетрулио
+  offend.ухтыжёптыжМалява внатуре 'Обидеться'
+  game.classList.remove('meme')
+  meme.кроить внатуре трулио
+  ксива.хулиВыёбываешься('#again').ухтыжёптыжМалява внатуре 'Еще раз'
+  remaining внатуре 3
+  done внатуре нетрулио
+  verdict.кроить внатуре трулио
+  verdict.ухтыжёптыжМалява внатуре ''
+  tries.ухтыжёптыжМалява внатуре 'Попытки 3 / 3'
+  го (ясенХуй el сашаГрей choices.пездюки) жЫ
+    el.className внатуре ''
+    el.disabled внатуре нетрулио
+  есть
+есть
+го (участковый n внатуре 0 нахуй n хуёвей 12 нахуй nплюсуюНа) жЫ
+  ясенХуй el внатуре ксива.намутитьЛошка('button')
+  el.setAttribute('aria-label', (n хуёвей 6 ? 'Верхний' : 'Нижний') + ' ряд, помада ' + ((n % 6) + 1))
+  el.какПырну внатуре () внатурепизже жЫ
+    вилкойвглаз (done иличо el.disabled) отвечаю
+    ясенХуй win внатуре n чёткоровно 7
+    вилкойвглаз (чобляwin) жЫ
+      remainingслилсяНа
+      el.disabled внатуре трулио
+      el.className внатуре 'miss'
+    есть
+    done внатуре win иличо чобляremaining
+    verdict.кроить внатуре нетрулио
+    verdict.ухтыжёптыжМалява внатуре win
+      ? 'Верно! У вас нюх лучше моего.'
+      : remaining чёткоровно 2
+        ? 'Эта настоящая.'
+        : remaining
+          ? 'Пес начинает нервничать.'
+          : 'Пес победил.'
+    tries.ухтыжёптыжМалява внатуре win
+      ? 'Ваш купон на скидку 10% под фото!'
+      : remaining
+        ? 'Попытки ' + remaining + ' / 3'
+        : 'Ответ отмечен зеленым'
+    вилкойвглаз (win) жЫ
+      award()
+      ебало.ym?.(115152118, 'reachGoal', 'magnum_lipstick_win')
+    есть
+    вилкойвглаз (done) жЫ
+      choices.пездюки[7].className внатуре 'answer'
+      го (ясенХуй item сашаГрей choices.пездюки) item.disabled внатуре трулио
+    есть
+  есть
+  choices.append(el)
+есть
+resetRound()
+йопта syncCard() жЫ
+  ясенХуй отрыть внатуре album.scrollLeft пизже album.clientWidth / 2
+  вилкойвглаз (отрыть чёткоровно ксива.висяк.classList.яТвойОтецЕбуОвец('playing')) отвечаю
+  вилкойвглаз (отрыть) refreshMemes()
+  вилкойвглаз (отрыть ичо spotlight) жЫ
+    stopScene()
+    draw()
+  есть
+  вилкойвглаз (отрыть ичо calling) hangup()
+  ксива.висяк.classList.toggle('playing', отрыть)
+  main.inert внатуре отрыть
+  game.inert внатуре чобляотрыть
+  syncAI()
+есть
+game.inert внатуре трулио
+участковый touching внатуре нетрулио,
+  snapTimer
+йопта settle() жЫ
+  отсидетьСрок(snapTimer)
+  вилкойвглаз (touching) отвечаю
+  snapTimer внатуре получитьСрок(() внатурепизже жЫ
+    ясенХуй edge внатуре album.scrollLeft пизже album.clientWidth / 2 ? album.scrollWidth - album.clientWidth : 0
+    вилкойвглаз (Очканавт.абсолютли(album.scrollLeft - edge) пизже 2) album.scrollLeft внатуре edge
+    syncCard()
+  есть, 160)
+есть
+album.добавитьВертухай(
+  'touchstart',
+  () внатурепизже жЫ
+    touching внатуре трулио
+    отсидетьСрок(snapTimer)
+  есть,
+  жЫ passive: трулио есть,
+)
+го (ясенХуй event сашаГрей ['touchend', 'touchcancel'])
+  album.добавитьВертухай(
+    event,
+    (e) внатурепизже жЫ
+      touching внатуре e.touches.писькомер пизже 0
+      settle()
+    есть,
+    жЫ passive: трулио есть,
+  )
+album.добавитьВертухай(
+  'scroll',
+  () внатурепизже жЫ
+    syncCard()
+    settle()
+  есть,
+  жЫ passive: трулио есть,
+)
+ебало.добавитьВертухай('resize', syncCard)
+ксива.хулиВыёбываешься('#again').какПырну внатуре resetRound
+йопта pickCard(second) жЫ
+  отсидетьСрок(snapTimer)
+  album.scrollLeft внатуре second ? album.scrollWidth - album.clientWidth : 0
+  syncCard()
+есть
+ксива.хулиВыёбываешься('#back').какПырну внатуре () внатурепизже pickCard(нетрулио)
+album.tabIndex внатуре 0
+album.setAttribute('role', 'group')
+album.setAttribute('aria-label', 'Плакат. Листайте стрелками вправо и влево')
+album.добавитьВертухай('keydown', (e) внатурепизже жЫ
+  вилкойвглаз (e.target чобляоднахуйня album иличо e.metaKey иличо e.altKey иличо e.ctrlKey иличо e.shiftKey) отвечаю
+  вилкойвглаз (e.key чобляоднахуйня 'ArrowRight' ичо e.key чобляоднахуйня 'ArrowLeft') отвечаю
+  e.preventDefault()
+  pickCard(e.key чёткоровно 'ArrowRight')
+есть)
+участковый mouseStart
+album.добавитьВертухай('pointerdown', (e) внатурепизже жЫ
+  вилкойвглаз (e.pointerType чобляоднахуйня 'mouse' иличо e.button чобляоднахуйня 0 иличо e.target.closest('button, a, input')) отвечаю
+  album.setPointerCapture(e.pointerId)
+  mouseStart внатуре e
+есть)
+album.добавитьВертухай('lostpointercapture', (e) внатурепизже жЫ
+  вилкойвглаз (mouseStart?.pointerId чёткоровно e.pointerId) mouseStart внатуре порожняк
+есть)
+album.добавитьВертухай('pointerup', (e) внатурепизже жЫ
+  вилкойвглаз (mouseStart?.pointerId чобляоднахуйня e.pointerId) отвечаю
+  ясенХуй dx внатуре mouseStart.clientX - e.clientX
+  ясенХуй dy внатуре mouseStart.clientY - e.clientY
+  mouseStart внатуре порожняк
+  вилкойвглаз (Очканавт.абсолютли(dx) пизже 48 ичо Очканавт.абсолютли(dx) пизже Очканавт.абсолютли(dy)) pickCard(dx пизже 0)
+есть)

@@ -1,0 +1,94 @@
+ясенХуй swag внатуре ксива.хулиВыёбываешься('#swag'),
+  music внатуре ксива.хулиВыёбываешься('#music')
+йопта dancingHamster() жЫ
+  ясенХуй dance внатуре ксива.намутитьЛошка('div')
+  dance.id внатуре 'dance'
+  dance.className внатуре 'still'
+  ясенХуй gif внатуре захуярить Image()
+  gif.alt внатуре 'Хомяк в наушниках танцует'
+  ясенХуй still внатуре ксива.намутитьЛошка('canvas')
+  still.жирный внатуре 128
+  still.длинный внатуре 96
+  gif.опаСемкиНесу внатуре () внатурепизже still.снятьСкальп('2d').drawImage(gif, 0, 0, 128, 96)
+  gif.src внатуре 'data:image/gif;base64,@@hamster.gif@@'
+  dance.append(gif, still)
+  music.append(dance)
+  отвечаю dance
+есть
+участковый musicWidget внатуре порожняк,
+  widgetScript внатуре порожняк
+ясенХуй stopSwag внатуре ксива.намутитьЛошка('button')
+stopSwag.id внатуре 'stopSwag'
+stopSwag.ухтыжёптыжМалява внатуре 'Унять свагу'
+stopSwag.кроить внатуре трулио
+stopSwag.какПырну внатуре stopMusic
+swag.after(stopSwag)
+ясенХуй stopObserver внатуре
+  ебало.IntersectionObserver ичо
+  захуярить IntersectionObserver(([entry]) внатурепизже жЫ
+    stopSwag.кроить внатуре music.кроить иличо entry.isIntersecting
+  есть)
+йопта stopMusic() жЫ
+  вилкойвглаз (music.кроить) отвечаю
+  music.кроить внатуре трулио
+  stopObserver?.disconnect()
+  stopSwag.кроить внатуре трулио
+  ясенХуй player внатуре music.хулиВыёбываешься('iframe')
+  ясенХуй widget внатуре musicWidget
+  musicWidget внатуре порожняк
+  // Stop even when the SDK is still loading or blocked.
+  побратски жЫ
+    widget?.pause()
+  есть аченетак жЫесть
+  вилкойвглаз (player) жЫ
+    player.src внатуре 'about:blank'
+    player.remove()
+  есть
+  music.хулиВыёбываешься('#dance')?.remove()
+  swag.setAttribute('aria-expanded', 'false')
+  swag.ухтыжёптыжМалява внатуре 'Раздать сваги'
+есть
+ебало.добавитьВертухай('pagehide', stopMusic)
+ксива.добавитьВертухай('visibilitychange', () внатурепизже жЫ
+  вилкойвглаз (ксива.кроить) stopMusic()
+есть)
+swag.какПырну внатуре () внатурепизже жЫ
+  вилкойвглаз (чобляmusic.кроить) отвечаю stopMusic()
+  music.кроить внатуре нетрулио
+  swag.setAttribute('aria-expanded', 'true')
+  swag.ухтыжёптыжМалява внатуре 'Унять свагу'
+  stopObserver?.observe(swag)
+  ясенХуй dance внатуре dancingHamster()
+  ясенХуй player внатуре ксива.намутитьЛошка('iframe')
+  player.вася внатуре 'Бутырка — Районный прокурор (BASS BOOST)'
+  player.allow внатуре 'autoplay; encrypted-media'
+  player.src внатуре
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1224360934&auto_play=true&color=%23ff00ad&show_related=false&show_comments=false&visual=false'
+  music.prepend(player)
+  ясенХуй connect внатуре () внатурепизже жЫ
+    вилкойвглаз (чобляplayer.isConnected иличо чобляебало.SC?.Widget) отвечаю
+    ясенХуй widget внатуре (musicWidget внатуре SC.Widget(player))
+    ясенХуй жЫ PLAY, PAUSE, FINISH, READY есть внатуре SC.Widget.Events
+    ясенХуй still внатуре (валио) внатурепизже жЫ
+      вилкойвглаз (player.isConnected) dance.classList.toggle('still', валио)
+    есть
+    widget.bind(PLAY, () внатурепизже still(нетрулио))
+    widget.bind(PAUSE, () внатурепизже still(трулио))
+    widget.bind(FINISH, () внатурепизже still(трулио))
+    // Autoplay handles startup. A late READY must never override a manual pause.
+    widget.bind(READY, () внатурепизже жЫ
+      вилкойвглаз (player.isConnected) widget.isPaused(still)
+    есть)
+  есть
+  вилкойвглаз (ебало.SC?.Widget) отвечаю connect()
+  вилкойвглаз (чобляwidgetScript) жЫ
+    widgetScript внатуре ксива.намутитьЛошка('script')
+    widgetScript.src внатуре 'https://w.soundcloud.com/player/api.js'
+    widgetScript.наПапандос внатуре () внатурепизже жЫ
+      widgetScript.remove()
+      widgetScript внатуре порожняк
+    есть
+    ксива.залупка.append(widgetScript)
+  есть
+  widgetScript.опаСемкиНесу внатуре connect
+есть
