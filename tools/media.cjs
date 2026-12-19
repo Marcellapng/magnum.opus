@@ -19,8 +19,10 @@ async function collect(load, readImage) {
   for (const [name,digest] of Object.entries(manifest)) {
     if (!/^(?:memes\/[a-f0-9]{40}\.jpg|cards\/[1-6]\.jpg|wolf\.mp3|call\.gif|hamster\.gif|cast\.webp|lipstick\.png)$/.test(name))
       throw Error('Unexpected resource: '+name)
+    const external = 'media/'+digest.slice(0,20)+path.extname(name)
     const bytes = readImage && name !== 'wolf.mp3' ? readImage(name) :
       name.startsWith('memes/') ? await load(name) : blocks.get(digest)
+      || (html.includes('/magnum-opus/'+external) && await load(external))
     if (!bytes || sha(bytes)!==digest) throw Error('Missing or changed asset: '+name)
     files.set(name,bytes)
   }

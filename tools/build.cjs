@@ -40,6 +40,23 @@ function mediaBundle() {
   const visitors=fs.existsSync(path.join(root,file))?JSON.parse(read(file)):null
   return { media, memes, visitors, weather: JSON.parse(read('media/weather/surgut.json')) }
 }
+function webFiles() {
+  const files = {}
+  for (const [name, digest] of Object.entries(JSON.parse(read('tests/media.json')))) {
+    if (!/^(cards\/[1-6]\.jpg|lipstick\.png|hamster\.gif|call\.gif)$/.test(name)) continue
+    const ext = path.extname(name)
+    const type = ext === '.jpg' ? 'image/jpeg' : 'image/' + ext.slice(1)
+    files[name] = {file:digest.slice(0,20) + ext, type}
+  }
+  return files
+}
+function mediaValues(media, portable) {
+  const values = {...media}
+  for (const [key, {file,type}] of Object.entries(webFiles())) {
+    values[key] = portable ? 'data:' + type + ';base64,' + media[key] : '/magnum-opus/media/' + file
+  }
+  return values
+}
 function build() {
   const { media, memes, weather, visitors } = mediaBundle()
   const scripts = modules.map(compile)
@@ -48,15 +65,19 @@ function build() {
   const tags = scripts.map((js, i) => '<script data-module="' + modules[i] + '">\n' + js + '</script>').join('\n')
   const template = read('src/index.html')
   const output = path.join(root, 'dist')
-  fs.mkdirSync(output, { recursive: true })
+  fs.mkdirSync(path.join(output,'media'), { recursive: true })
+  for (const [key, {file}] of Object.entries(webFiles())) {
+    fs.writeFileSync(path.join(output,'media',file), Buffer.from(media[key], 'base64'))
+  }
   for (const [file, snapshot] of [['index.html', null], ['portable.html', { memes, weather, visitors }]]) {
+    const values = mediaValues(media, !!snapshot)
     const html = template
       .replace('<!--:style:-->', () => read('src/style.css'))
       .replace('<!--:scripts:-->', () => tags)
       .replace('<!--:snapshot:-->', () => JSON.stringify(snapshot).replace(/</g, '\\u003c'))
       .replace(/@@([\w./-]+)@@/g, (_, key) => {
         if (!Object.hasOwn(media, key)) throw new Error('Missing media: ' + key)
-        return media[key]
+        return values[key]
       })
     if (/<!--:|@@/.test(html)) throw new Error('Unresolved placeholder')
     fs.writeFileSync(path.join(output, file), html)
@@ -64,4 +85,4 @@ function build() {
   }
 }
 if (require.main === module) build()
-module.exports = { root, read, hash, compile, fingerprint, modules, mediaBundle, build }
+module.exports = { root, read, hash, compile, fingerprint, modules, mediaBundle, webFiles, mediaValues, build }

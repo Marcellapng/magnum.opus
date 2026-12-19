@@ -10,7 +10,7 @@
   still.жирный внатуре 128
   still.длинный внатуре 96
   gif.опаСемкиНесу внатуре () внатурепизже still.снятьСкальп('2d').drawImage(gif, 0, 0, 128, 96)
-  gif.src внатуре 'data:image/gif;base64,@@hamster.gif@@'
+  gif.src внатуре '@@hamster.gif@@'
   dance.append(gif, still)
   music.append(dance)
   отвечаю dance

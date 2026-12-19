@@ -2,7 +2,7 @@
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
-const {root, read} = require('./build.cjs')
+const {root, read, webFiles} = require('./build.cjs')
 
 const route = '/magnum-opus'
 const weatherPath = route + '/weather/surgut.json'
@@ -64,6 +64,7 @@ function createServer() {
   const names = Object.keys(JSON.parse(read('tests/media.json')))
     .filter(n => /^memes\/[a-f0-9]{40}\.jpg$/.test(n)).map(n => path.basename(n))
   const page = fs.readFileSync(path.join(root, 'dist/index.html'))
+  const files = new Map(Object.values(webFiles()).map(asset=>[route+'/media/'+asset.file,asset]))
   return http.createServer(async (req,res) => {
     const reply = (type,body,status=200) => {
       res.writeHead(status, {'Content-Type':type, 'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
@@ -74,6 +75,8 @@ function createServer() {
       const url = new URL(req.url,'http://127.0.0.1').pathname
       if (['/',route,route+'/','/index.html'].includes(url)) return reply('text/html; charset=utf-8',page)
       if (url === weatherPath) return reply('application/json', await forecast())
+      const asset = files.get(url)
+      if (asset) return reply(asset.type,fs.readFileSync(path.join(root,'dist/media',asset.file)))
       if (url === statsPath) {
         const value = await visitors()
         return reply('application/json',JSON.stringify(value),value?200:503)

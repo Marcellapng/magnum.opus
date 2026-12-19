@@ -20,6 +20,8 @@ async function capture(browser, html, width, version) {
   await page.route('**/*', route=>{
     const url = route.request().url()
     if (url === base) return route.fulfill({contentType:'text/html; charset=utf-8',body:html})
+    for(const {file,type} of Object.values(require('../tools/build.cjs').webFiles()))
+      if(url===base+'/media/'+file)return route.fulfill({path:path.join(root,'dist/media',file),contentType:type})
     if (url === base+'/weather/surgut.json') return route.fulfill({json:weather})
     if (url === base+'/visitors/summary.json') return route.fulfill({
       headers:{Date:new Date(now).toUTCString()},

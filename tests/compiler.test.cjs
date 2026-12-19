@@ -22,7 +22,7 @@ test('only YoptaScript supplies executable client code',()=>{
   assert.equal(JSON.parse(template.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@type'],'WebPage')
   const built=read('dist/index.html')
   assert.deepEqual([...built.matchAll(/<script data-module="(\w+)">/g)].map(m=>m[1]),modules)
-  const {media}=mediaBundle()
+  const media=require('../tools/build.cjs').mediaValues(mediaBundle().media,false)
   for(const name of modules) {
     const js=compile(name).replace(/@@([\w./-]+)@@/g,(_,key)=>media[key])
     assert(built.includes('<script data-module="'+name+'">\n'+js+'</script>'))
@@ -37,8 +37,11 @@ test('all original media are present and fingerprinted',()=>{
 })
 test('import reconstructs the original kit and detects broken media', async()=>{
   const {collect}=require('../tools/media.cjs')
-  const load=name=>fs.readFileSync(path.join(root,name==='index.html'?'dist/index.html':'media/'+name))
+  const load=name=>fs.readFileSync(path.join(root,name==='index.html'?'dist/portable.html':'media/'+name))
   const files=await collect(load)
+  const webFiles=await collect(name=>name==='index.html'||name.startsWith('media/')
+    ? fs.readFileSync(path.join(root,'dist',name)) : load(name))
+  assert.deepEqual(webFiles,files)
   const packaged=await collect(name=>{
     if(name.startsWith('memes/')) throw Error('Unexpected image request')
     return load(name)
@@ -64,6 +67,16 @@ test('local HTTP server exposes only page, forecast and approved images', async(
   const get=(route,options)=>fetch('http://127.0.0.1:'+server.address().port+route,options)
   try {
     const base='/magnum-opus'
+    const files=require('../tools/build.cjs').webFiles()
+    assert.equal(Object.keys(files).length,9)
+    for (const [name,{file,type}] of Object.entries(files)) {
+      const url=base+'/media/'+file
+      assert(read('dist/index.html').includes(url))
+      assert(!read('dist/portable.html').includes(url))
+      const result=await get(url)
+      assert.equal(result.headers.get('content-type'),type)
+      assert.equal(hash(Buffer.from(await result.arrayBuffer())),require('./media.json')[name])
+    }
     assert.equal(hash(await (await get(base)).text()),hash(read('dist/index.html')))
     assert.deepEqual(await (await get(base+'/weather/surgut.json')).json(),mediaBundle().weather)
     const meter=await get(base+'/visitors/summary.json')

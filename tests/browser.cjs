@@ -51,6 +51,8 @@ async function check(browser, width, portable = false) {
     }});
 
     if (url === base) return r.fulfill({ path:path.join(root,'dist/index.html') });
+    for(const {file,type} of Object.values(require('../tools/build.cjs').webFiles()))
+      if(url===base+'media/'+file)return r.fulfill({path:path.join(root,'dist/media',file),contentType:type});
     if (url === base+'memes/list.json') return r.fulfill({ json:Object.keys(memes) });
     if (Object.keys(memes).some(name=>url===base+'memes/'+name))
       return r.fulfill({path:path.join(root,'media/memes',url.split('/').pop())});

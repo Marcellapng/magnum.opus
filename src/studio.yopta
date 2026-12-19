@@ -296,18 +296,17 @@
   pause внатуре ксива.хулиВыёбываешься('#pause')
 ясенХуй chat внатуре ксива.хулиВыёбываешься('#chat')
 ясенХуй voice внатуре захуярить Audio('data:audio/mpeg;base64,@@wolf.mp3@@')
-ясенХуй film внатуре захуярить Blob(
-  [
-    ((encoded) внатурепизже жЫ
-      ясенХуй bin внатуре atob(encoded),
-        bytes внатуре захуярить Uint8Array(bin.писькомер)
-      го (участковый i внатуре 0 нахуй i хуёвей bin.писькомер нахуй iплюсуюНа) bytes[i] внатуре bin.обаЁбаХуйня(i)
-      отвечаю bytes
-    есть)('@@call.gif@@'),
-  ],
-  жЫ type: 'image/gif' есть,
-)
+участковый film,filmRequest,callIdвнатуре0
+йопта loadFilm()жЫ
+ вилкойвглаз(чобляfilmRequest)filmRequestвнатуреfetch('@@call.gif@@',жЫsignal:AbortSignal.длительностьСрока(20000)есть)
+  .атоэто(rвнатурепизжежЫвилкойвглаз(чобляr.okиличочобляr.headers.get('content-type')?.начатьЗалупку('image/gif'))пнх Error('Missing GIF') нахуйотвечаю r.blob()есть)
+  .атоэто(blobвнатурепизжеfilmвнатуреblob).аченетак(()внатурепизжежЫfilmRequestвнатурепорожняк нахуйотвечаю порожнякесть)
+ отвечаю filmRequest
+есть
+chat.добавитьВертухай('pointerenter',loadFilm)
+chat.добавитьВертухай('focus',loadFilm)
 йопта hangup() жЫ
+  callIdплюсуюНа
   отсидетьСрок(hangupTimer)
   voice.pause()
   voice.currentTime внатуре 0
@@ -320,7 +319,7 @@
   chat.removeAttribute('aria-busy')
   draw()
 есть
-chat.какПырну внатуре () внатурепизже жЫ
+chat.какПырну внатуре ассо () внатурепизже жЫ
   вилкойвглаз (spotlight) жЫ
     stopScene()
     draw()
@@ -329,6 +328,14 @@ chat.какПырну внатуре () внатурепизже жЫ
   main.хулиТутВсеВыёбываются('.boom').пероПодРебро((el) внатурепизже el.remove())
   calling внатуре трулио
   chat.setAttribute('aria-busy', 'true')
+ вилкойвглаз(чобляfilm)жЫ
+  ясенХуй tokenвнатуреплюсуюНаcallId
+  // Unlock the same audio element in the tap, then start with the animation.
+  voice.play().аченетак(()внатурепизжежЫесть) нахуйvoice.pause() нахуйvoice.currentTimeвнатуре0
+  сидетьНахуй loadFilm()
+  вилкойвглаз(tokenчобляоднахуйняcallId)отвечаю
+  вилкойвглаз(чобляfilm)жЫhangup() нахуйотвечаюесть
+ есть
   ясенХуй call внатуре захуярить Image()
   call.id внатуре 'call'
   call.alt внатуре 'Волк берет трубку, говорит «Алло?», ждет ответа и кладет трубку.'
@@ -464,7 +471,7 @@ fx.чётчеНа(0.8, 0.8)
 йопта photo(n) жЫ
   вилкойвглаз (чобляphotos[n]) жЫ
     ясенХуй img внатуре захуярить Image()
-    img.src внатуре 'data:image/jpeg;base64,' + cards[n]
+    img.src внатуре cards[n]
     photos[n] внатуре img
   есть
   отвечаю photos[n]
@@ -805,9 +812,16 @@ pause.какПырну внатуре () внатурепизже жЫ
   вилкойвглаз (resume) boom(27, 25, 'ПОГНАЛИ!')
 есть
 motion(феняНаШару('(prefers-reduced-motion: reduce)').matches)
+йопта warmGame()жЫ
+ ясенХуй picвнатурексива.хулиВыёбываешься('#game img[data-src]')
+ вилкойвглаз(picичоpic.братишкаЭлемент.offsetWidth)жЫpic.srcвнатуреpic.dataset.src нахуйpic.removeAttribute('data-src')есть
+есть
+ебало.добавитьВертухай('resize',warmGame)
+sprites.наПапандос внатуре warmGame
 sprites.опаСемкиНесу внатуре () внатурепизже жЫ
   draw()
   fly(3, 27, 23)
+  warmGame()
 есть
 sprites.src внатуре 'data:image/webp;base64,@@cast.webp@@'
 посетитьСизо(() внатурепизже жЫ
